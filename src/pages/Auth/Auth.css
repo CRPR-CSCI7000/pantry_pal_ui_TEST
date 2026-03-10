@@ -1,0 +1,133 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+  padding: 20px;
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  background: linear-gradient(to bottom, white, var(--bg-secondary));
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(58, 38, 24, 0.1);
+  padding: 30px;
+  border-top: 3px solid var(--coffee-medium);
+}
+
+.auth-card h2 {
+  text-align: center;
+  color: var(--coffee-dark);
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+}
+
+.auth-error {
+  background-color: rgba(166, 75, 42, 0.1);
+  color: var(--error);
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.auth-success {
+  background-color: rgba(74, 124, 89, 0.1);
+  color: var(--success);
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  border-color: var(--coffee-medium);
+  outline: none;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.forgot-password a {
+  color: var(--coffee-medium);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+  color: var(--coffee-dark);
+}
+
+.auth-button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--coffee-medium);
+  color: var(--text-light);
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+}
+
+.auth-button:hover {
+  background-color: var(--coffee-dark);
+}
+
+.auth-button:disabled {
+  background-color: var(--coffee-light);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.auth-footer {
+  margin-top: 25px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.auth-footer a {
+  color: var(--coffee-medium);
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+  color: var(--coffee-dark);
+}
+
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 500px) {
+  .auth-card {
+    padding: 20px;
+  }
+} 
