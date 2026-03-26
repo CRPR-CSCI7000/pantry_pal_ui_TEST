@@ -1,13 +1,16 @@
 /** @module ManualItemModal.jsx */
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { Modal } from "../../common";
+import Tooltip from "@mui/material/Tooltip";
+import InfoIcon from "@mui/icons-material/Info";
+
+import { Modal } from "@CRPR-CSCI7000/ui-library";
+
 import { toggleModal } from "../../redux/actions/modalActions";
 import { addToPantry, addProduct } from "../../redux/actions/productActions";
 import { addSnackbar } from "../../redux/actions/snackbarActions";
-import Tooltip from "@mui/material/Tooltip";
-import InfoIcon from "@mui/icons-material/Info";
+
 import "./ManualItemModal.css";
 
 // Food categories from backend

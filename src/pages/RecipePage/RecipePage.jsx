@@ -17,7 +17,11 @@ const RecipePage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [cookingRecipe, setCookingRecipe] = useState(null);
-  const [snackbar, setSnackbar] = useState({ open: false, message: "", severity: "info" });
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "info",
+  });
 
   const pantryItems =
     useSelector((state) => state.productState?.products) ?? [];
@@ -32,7 +36,7 @@ const RecipePage = () => {
       quantity: item?.quantity,
       quantityType: item?.quantitytype ?? "units",
       expirationDate: item?.expiration_date,
-      productUPC: item?.productupc
+      productUPC: item?.productupc,
     }));
   }, [pantryItems]);
 
@@ -77,7 +81,7 @@ const RecipePage = () => {
       setSnackbar({
         open: true,
         message: "You must be logged in to cook a recipe",
-        severity: "error"
+        severity: "error",
       });
       return;
     }
@@ -88,15 +92,18 @@ const RecipePage = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.token}`
+          Authorization: `Bearer ${user.token}`,
         },
         body: JSON.stringify({
           recipe: recipe,
-          pantryItems: structuredPantryItems
+          pantryItems: structuredPantryItems,
         }),
       });
       console.log("Recipe:", JSON.stringify(recipe, null, 2));
-      console.log("PantryItems:", JSON.stringify(structuredPantryItems, null, 2));
+      console.log(
+        "PantryItems:",
+        JSON.stringify(structuredPantryItems, null, 2),
+      );
 
       const data = await response.json();
 
@@ -109,27 +116,30 @@ const RecipePage = () => {
         // We need to refetch the pantry items to get the updated list
         const pantryResponse = await fetch(`${API_URL}/pantry`, {
           headers: {
-            "Authorization": `Bearer ${user.token}`
-          }
+            Authorization: `Bearer ${user.token}`,
+          },
         });
-        
+
         const pantryData = await pantryResponse.json();
-        
+
         if (pantryData.success) {
           dispatch(updatePantryItems(pantryData.pantry_items || []));
-          
+
           // Create success message
           const successMessage = `Successfully cooked ${recipe.name}! Your pantry has been updated.`;
-          
+
           // Store the snackbar message in sessionStorage to access it after redirect
-          sessionStorage.setItem('pantrySnackbar', JSON.stringify({
-            open: true,
-            message: successMessage,
-            severity: "success"
-          }));
-          
+          sessionStorage.setItem(
+            "pantrySnackbar",
+            JSON.stringify({
+              open: true,
+              message: successMessage,
+              severity: "success",
+            }),
+          );
+
           // Redirect to the landing page (pantry)
-          
+
           navigate("/pantry");
         }
       } else {
@@ -139,7 +149,7 @@ const RecipePage = () => {
       setSnackbar({
         open: true,
         message: err.message,
-        severity: "error"
+        severity: "error",
       });
     } finally {
       setCookingRecipe(null);
@@ -171,7 +181,7 @@ const RecipePage = () => {
               onClick={fetchRecipes}
               variant="text"
               sx={{
-                color: "var(--coffee-medium)", 
+                color: "var(--coffee-medium)",
                 cursor: "pointer",
                 fontSize: "16px",
                 fontWeight: 800,
@@ -219,7 +229,7 @@ const RecipePage = () => {
                         <li key={i}>{step}</li>
                       ))}
                     </ol>
-                    
+
                     <div className="recipe-actions">
                       <Button
                         onClick={() => handleCookRecipe(recipe)}
@@ -235,7 +245,7 @@ const RecipePage = () => {
                           },
                           "&:disabled": {
                             backgroundColor: "var(--coffee-light)",
-                          }
+                          },
                         }}
                       >
                         {cookingRecipe === recipe.name ? (
@@ -256,12 +266,12 @@ const RecipePage = () => {
           )}
         </>
       )}
-      
-      <Snackbar 
-        open={snackbar.open} 
-        autoHideDuration={6000} 
+
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={6000}
         onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
         <Alert onClose={handleCloseSnackbar} severity={snackbar.severity}>
           {snackbar.message}

@@ -1,222 +1,245 @@
 /* RecipePage.css */
 .recipe-page {
-    padding: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-bottom: 3rem;
-    background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
-    min-height: calc(100vh - 110px);
-    border-radius: 8px;
-  }
-  
-  .recipe-header {
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-  
-  .recipe-subheader {
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-  }
-  
-  .recipe-actions {
-    display: flex;
-    justify-content: center;
-    margin-top: auto;
-    padding-top: 1rem;
-    border-top: 1px dashed var(--bg-secondary);
-  }
-  
-  .primary-button {
-    background-color: var(--coffee-medium);
-    color: var(--text-light);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s;
-  }
-  
-  .primary-button:hover {
-    background-color: var(--coffee-dark);
-  }
-  
-  .primary-button:disabled {
-    background-color: var(--coffee-light);
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
-  
-  .error-message {
-    background: linear-gradient(to right, rgba(166, 75, 42, 0.1), rgba(166, 75, 42, 0.2));
-    color: var(--error);
-    padding: 1rem;
-    border-radius: 4px;
-    margin-bottom: 2rem;
-    text-align: center;
-  }
-  
-  .loading-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 3rem 0;
-  }
-  
-  .loading-spinner {
-    border: 4px solid var(--bg-secondary);
-    border-top: 4px solid var(--coffee-medium);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    animation: spin 2s linear infinite;
-    margin-bottom: 1rem;
-  }
-  
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-  
-  .recipe-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-  }
-  
-  .recipe-card {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(58, 38, 24, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    background: linear-gradient(to bottom, var(--bg-primary), var(--coffee-cream));
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    padding-bottom: 70px; /* Space for the action button */
-  }
-  
-  .recipe-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 15px rgba(58, 38, 24, 0.15);
-    background: linear-gradient(to bottom, var(--coffee-cream), var(--bg-primary));
-  }
-  
-  .recipe-card-header {
-    background-color: var(--coffee-medium);
-    color: var(--text-light);
-    padding: 1rem;
-  }
-  
-  .recipe-card-header h3 {
-    margin: 0;
-    font-size: 1.25rem;
-  }
-  
-  .recipe-meta {
-    margin-top: 0.5rem;
-    display: flex;
-    gap: 10px;
-  }
-  
-  .recipe-time, .recipe-type {
-    background-color: rgba(230, 210, 181, 0.3);
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.8rem;
-  }
-  
-  .recipe-card-body {
-    padding: 1rem;
-    flex-grow: 1;
-    overflow-y: auto;
-  }
-  
-  .recipe-description {
-    font-style: italic;
-    color: var(--text-secondary);
-    margin-bottom: 1.2rem;
-    border-bottom: 1px solid var(--bg-secondary);
-    padding-bottom: 1rem;
-  }
-  
-  .recipe-card h4 {
-    font-weight: 600;
-    color: var(--coffee-dark);
-    margin-top: 1rem;
-    margin-bottom: 0.5rem;
-    font-size: 1.1rem;
-  }
-  
-  .ingredients-list, .instructions-list {
-    padding-left: 1.5rem;
-    margin-bottom: 1rem;
-  }
-  
-  .ingredients-list li, .instructions-list li {
-    margin-bottom: 0.5rem;
-  }
-  
-  .empty-state {
-    text-align: center;
-    padding: 3rem;
-    color: var(--text-secondary);
-  }
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+  min-height: calc(100vh - 110px);
+  border-radius: 8px;
+}
 
-  .divider {
-    color:#a1a0a0;
-    margin-bottom: 1rem;
-    margin-top: 1rem;
-  }
+.recipe-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
 
-  .suggestion-primer {
-    font-size: large;
-    font-weight: 600;
-  }
+.recipe-subheader {
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
 
-  .cook-button {
-    background-color: var(--coffee-medium);
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 600;
-    transition: background-color 0.3s, transform 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  
-  .cook-button:hover {
-    background-color: var(--coffee-dark);
-    transform: translateY(-2px);
-  }
-  
-  .cook-button:disabled {
-    background-color: var(--coffee-light);
-    cursor: not-allowed;
-    transform: none;
-  }
-  
-  .cook-button .spinner {
-    margin-right: 8px;
-  }
+.recipe-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--bg-secondary);
+}
 
-  .recipe-actions {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 1rem;
-    border-top: 2px dashed var(--coffee-light);
-    background: transparent;
-    display: flex;
-    justify-content: center;
-    z-index: 1;
+.primary-button {
+  background-color: var(--coffee-medium);
+  color: var(--text-light);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.primary-button:hover {
+  background-color: var(--coffee-dark);
+}
+
+.primary-button:disabled {
+  background-color: var(--coffee-light);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background: linear-gradient(
+    to right,
+    rgba(166, 75, 42, 0.1),
+    rgba(166, 75, 42, 0.2)
+  );
+  color: var(--error);
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+.loading-spinner {
+  border: 4px solid var(--bg-secondary);
+  border-top: 4px solid var(--coffee-medium);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 2s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
   }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.recipe-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(58, 38, 24, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  background: linear-gradient(
+    to bottom,
+    var(--bg-primary),
+    var(--coffee-cream)
+  );
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-bottom: 70px; /* Space for the action button */
+}
+
+.recipe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(58, 38, 24, 0.15);
+  background: linear-gradient(
+    to bottom,
+    var(--coffee-cream),
+    var(--bg-primary)
+  );
+}
+
+.recipe-card-header {
+  background-color: var(--coffee-medium);
+  color: var(--text-light);
+  padding: 1rem;
+}
+
+.recipe-card-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.recipe-meta {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 10px;
+}
+
+.recipe-time,
+.recipe-type {
+  background-color: rgba(230, 210, 181, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.recipe-card-body {
+  padding: 1rem;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.recipe-description {
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--bg-secondary);
+  padding-bottom: 1rem;
+}
+
+.recipe-card h4 {
+  font-weight: 600;
+  color: var(--coffee-dark);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.ingredients-list,
+.instructions-list {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.ingredients-list li,
+.instructions-list li {
+  margin-bottom: 0.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-secondary);
+}
+
+.divider {
+  color: #a1a0a0;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+}
+
+.suggestion-primer {
+  font-size: large;
+  font-weight: 600;
+}
+
+.cook-button {
+  background-color: var(--coffee-medium);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    background-color 0.3s,
+    transform 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cook-button:hover {
+  background-color: var(--coffee-dark);
+  transform: translateY(-2px);
+}
+
+.cook-button:disabled {
+  background-color: var(--coffee-light);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cook-button .spinner {
+  margin-right: 8px;
+}
+
+.recipe-actions {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  border-top: 2px dashed var(--coffee-light);
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}

@@ -5,7 +5,7 @@ import {
   ADD_USER_PREFERENCES,
 } from "../reducers/userReducer";
 import { API_URL } from "../../data/constants";
-import { basicAPI } from "../../utils/utilsThisApp";
+import { basicAPI } from "@CRPR-CSCI7000/ui-library";
 import { addSnackbar } from "./snackbarActions";
 
 /**

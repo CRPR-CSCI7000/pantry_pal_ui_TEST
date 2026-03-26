@@ -1,9 +1,14 @@
 /** @module LandingPage.jsx */
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Card, CardHeader, DetailLine, ProductGrid } from "../../common";
+import {
+  Card,
+  CardHeader,
+  DetailLine,
+  ProductGrid,
+} from "@CRPR-CSCI7000/ui-library";
 import { toggleModal } from "../../redux/actions/modalActions";
 import {
   getUserPantry,
@@ -32,17 +37,19 @@ const LandingPage = () => {
 
   useEffect(() => {
     // Check for snackbar message in sessionStorage
-    const storedSnackbar = sessionStorage.getItem('pantrySnackbar');
+    const storedSnackbar = sessionStorage.getItem("pantrySnackbar");
     if (storedSnackbar) {
       const snackbarData = JSON.parse(storedSnackbar);
       // Use the Redux snackbar action instead of local state
-      dispatch(addSnackbar({
-        message: snackbarData.message,
-        severity: snackbarData.severity,
-        open: true
-      }));
+      dispatch(
+        addSnackbar({
+          message: snackbarData.message,
+          severity: snackbarData.severity,
+          open: true,
+        }),
+      );
       // Remove the message from sessionStorage to prevent showing it again on refresh
-      sessionStorage.removeItem('pantrySnackbar');
+      sessionStorage.removeItem("pantrySnackbar");
     }
 
     // Debug authentication state
@@ -117,17 +124,17 @@ const LandingPage = () => {
     }
 
     acc[category].push({
-      id: item.pantryid,
-      name: item.productname,
+      id: item.pantryID,
+      name: item.productName,
       expiry: formattedExpiry,
       image:
-        item.productimages && item.productimages.length > 0
-          ? item.productimages[0]
+        item.productImages && item.productImages.length > 0
+          ? item.productImages[0]
           : "https://via.placeholder.com/150?text=No+Image",
-      quantity: `${item.quantity} ${item.quantitytype || "items"}`,
+      quantity: `${item.quantity} ${item.quantityType || "items"}`,
       // Store original dates for editing
       purchaseDate: item.date_purchased,
-      category: item.productcategory,
+      category: item.productCategory,
     });
     return acc;
   }, {});
@@ -176,7 +183,14 @@ const LandingPage = () => {
               <div
                 className={`category-content ${collapsedCategories[category] ? "collapsed" : "expanded"}`}
               >
-                <ProductGrid data={items} onItemClick={handleItemClick} />
+                <ProductGrid
+                  data={items}
+                  onItemClick={handleItemClick}
+                  onDelete={(item) => {
+                    dispatch(selectProduct(item));
+                    dispatch(toggleModal("deleteConfirmationModal"));
+                  }}
+                />
               </div>
             </div>
           ))
