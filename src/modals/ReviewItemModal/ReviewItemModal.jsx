@@ -1,13 +1,16 @@
 /** @module ReviewItemModal.jsx */
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Modal } from "../../common";
+import Tooltip from "@mui/material/Tooltip";
+import InfoIcon from "@mui/icons-material/Info";
+
+import { Modal } from "@CRPR-CSCI7000/ui-library";
+
 import { toggleModal } from "../../redux/actions/modalActions";
 import { addToPantry } from "../../redux/actions/productActions";
 import { addSnackbar } from "../../redux/actions/snackbarActions";
-import Tooltip from "@mui/material/Tooltip";
-import InfoIcon from "@mui/icons-material/Info";
+
 import "./ReviewItemModal.css";
 
 const ReviewItemModal = () => {

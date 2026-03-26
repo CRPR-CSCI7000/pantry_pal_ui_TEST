@@ -1,8 +1,10 @@
 /** @module DeleteConfirmationModal.jsx */
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Modal } from "../common";
+
+import { Modal } from "@CRPR-CSCI7000/ui-library";
+
 import { toggleModal } from "../redux/actions/modalActions";
 import { removePantryItem } from "../redux/actions/productActions";
 import { addSnackbar } from "../redux/actions/snackbarActions";
@@ -110,7 +112,7 @@ const DeleteConfirmationModal = () => {
       modal_id="deleteConfirmationModal"
       title="Delete Item"
       footerButtons={[]}
-      style={{ maxWidth: "400px"}}
+      style={{ maxWidth: "400px" }}
     >
       <div style={{ textAlign: "center", padding: "20px 0" }}>
         <p style={{ fontSize: "18px", marginBottom: "20px" }}>

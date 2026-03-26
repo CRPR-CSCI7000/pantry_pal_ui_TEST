@@ -5,7 +5,7 @@ import React from "react";
 import door from "./Door2.png"; // Import the image
 import doorI from "./Rectangle 1.png";
 import "./NewLandingPage.css";
-import { Button } from "../../common";
+import { Button } from "@CRPR-CSCI7000/ui-library";
 
 export default function ScrollLinked() {
   const { scrollYProgress } = useScroll();
@@ -89,19 +89,23 @@ export default function ScrollLinked() {
           textAlign: "center",
         }}
       >
-        <h1 style={{ 
-          fontSize: "3rem", 
-          marginBottom: "15px", 
-          color: "white",
-          textShadow: "4px 4px 8px rgba(0, 0, 0, 0.8)" // Added text shadow
-        }}>
+        <h1
+          style={{
+            fontSize: "3rem",
+            marginBottom: "15px",
+            color: "white",
+            textShadow: "4px 4px 8px rgba(0, 0, 0, 0.8)", // Added text shadow
+          }}
+        >
           Welcome to PantryPal
         </h1>
-        <p style={{ 
-          fontSize: "1.2rem", 
-          color: "white",
-          textShadow: "2px 2px 5px rgba(0, 0, 0, 0.8)" // Added text shadow
-        }}>
+        <p
+          style={{
+            fontSize: "1.2rem",
+            color: "white",
+            textShadow: "2px 2px 5px rgba(0, 0, 0, 0.8)", // Added text shadow
+          }}
+        >
           Your one stop shop to stopping food waste
         </p>
       </motion.div>
@@ -119,16 +123,8 @@ export default function ScrollLinked() {
           gap: "20px",
         }}
       >
-        <Button
-          onClick={() => navigate("/signin")}
-        >
-          Log In
-        </Button>
-        <Button
-          onClick={() => navigate("/signup")}
-        >
-          Register
-        </Button>
+        <Button onClick={() => navigate("/signin")}>Log In</Button>
+        <Button onClick={() => navigate("/signup")}>Register</Button>
       </motion.div>
 
       {/* Content with Card Animations */}
@@ -156,10 +152,30 @@ function Content() {
 
   // Hardcoded color order for each row (to make it look random)
   const colorOrder = [
-    ["var(--coffee-medium)", "var(--coffee-dark)", "var(--accent-primary)", "var(--coffee-light)"],
-    ["var(--accent-secondary)", "var(--success)", "var(--coffee-espresso)", "var(--warning)"],
-    ["var(--error)", "var(--coffee-light)", "var(--coffee-medium)", "var(--coffee-dark)"],
-    ["var(--coffee-dark)", "var(--accent-primary)", "var(--accent-secondary)", "var(--success)"],
+    [
+      "var(--coffee-medium)",
+      "var(--coffee-dark)",
+      "var(--accent-primary)",
+      "var(--coffee-light)",
+    ],
+    [
+      "var(--accent-secondary)",
+      "var(--success)",
+      "var(--coffee-espresso)",
+      "var(--warning)",
+    ],
+    [
+      "var(--error)",
+      "var(--coffee-light)",
+      "var(--coffee-medium)",
+      "var(--coffee-dark)",
+    ],
+    [
+      "var(--coffee-dark)",
+      "var(--accent-primary)",
+      "var(--accent-secondary)",
+      "var(--success)",
+    ],
   ];
 
   // Hardcoded dimensions for each card [width, height]
@@ -237,14 +253,14 @@ function Content() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    cursor: (isLoginCard || isSignupCard) ? "pointer" : "default",
+                    cursor: isLoginCard || isSignupCard ? "pointer" : "default",
                     transition: "transform 0.3s, box-shadow 0.3s",
-                    ...(isLoginCard || isSignupCard) && {
+                    ...((isLoginCard || isSignupCard) && {
                       "&:hover": {
                         transform: "translateY(-5px)",
                         boxShadow: "0 8px 15px rgba(0, 0, 0, 0.2)",
-                      }
-                    }
+                      },
+                    }),
                   }}
                   onClick={() => {
                     if (isLoginCard) navigate("/signin");
@@ -257,15 +273,17 @@ function Content() {
                       <p>{foodWasteFacts[rowIndex]}</p>
                     </div>
                   )}
-                  
+
                   {/* Add login button to row 3, card 2 */}
                   {isLoginCard && (
                     <div style={{ textAlign: "center" }}>
-                      <div style={{ 
-                        fontSize: "24px", 
-                        marginBottom: "15px",
-                        fontWeight: "bold" 
-                      }}>
+                      <div
+                        style={{
+                          fontSize: "24px",
+                          marginBottom: "15px",
+                          fontWeight: "bold",
+                        }}
+                      >
                         Already a member?
                       </div>
                       <button
@@ -278,14 +296,16 @@ function Content() {
                           fontSize: "16px",
                           fontWeight: "bold",
                           cursor: "pointer",
-                          transition: "all 0.3s ease"
+                          transition: "all 0.3s ease",
                         }}
                         onMouseOver={(e) => {
-                          e.currentTarget.style.backgroundColor = "var(--coffee-espresso)";
+                          e.currentTarget.style.backgroundColor =
+                            "var(--coffee-espresso)";
                           e.currentTarget.style.transform = "scale(1.05)";
                         }}
                         onMouseOut={(e) => {
-                          e.currentTarget.style.backgroundColor = "var(--coffee-dark)";
+                          e.currentTarget.style.backgroundColor =
+                            "var(--coffee-dark)";
                           e.currentTarget.style.transform = "scale(1)";
                         }}
                       >
@@ -293,15 +313,17 @@ function Content() {
                       </button>
                     </div>
                   )}
-                  
+
                   {/* Add signup button to row 3, card 3 */}
                   {isSignupCard && (
                     <div style={{ textAlign: "center" }}>
-                      <div style={{ 
-                        fontSize: "24px", 
-                        marginBottom: "15px",
-                        fontWeight: "bold" 
-                      }}>
+                      <div
+                        style={{
+                          fontSize: "24px",
+                          marginBottom: "15px",
+                          fontWeight: "bold",
+                        }}
+                      >
                         New to PantryAI?
                       </div>
                       <button
@@ -314,14 +336,16 @@ function Content() {
                           fontSize: "16px",
                           fontWeight: "bold",
                           cursor: "pointer",
-                          transition: "all 0.3s ease"
+                          transition: "all 0.3s ease",
                         }}
                         onMouseOver={(e) => {
-                          e.currentTarget.style.backgroundColor = "var(--accent-secondary)";
+                          e.currentTarget.style.backgroundColor =
+                            "var(--accent-secondary)";
                           e.currentTarget.style.transform = "scale(1.05)";
                         }}
                         onMouseOut={(e) => {
-                          e.currentTarget.style.backgroundColor = "var(--accent-primary)";
+                          e.currentTarget.style.backgroundColor =
+                            "var(--accent-primary)";
                           e.currentTarget.style.transform = "scale(1)";
                         }}
                       >

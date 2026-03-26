@@ -2,7 +2,7 @@
 
 import { SELECT_PRODUCT, SET_PRODUCTS } from "../reducers/productReducer";
 import { API_URL } from "../../data/constants";
-import { basicAPI } from "../../utils/utilsThisApp";
+import { basicAPI } from "@CRPR-CSCI7000/ui-library";
 import { addSnackbar } from "./snackbarActions";
 
 /**
@@ -390,6 +390,6 @@ export const updatePantryItems = (pantryItems) => (dispatch) => {
     addSnackbar({
       message: "Pantry updated successfully",
       severity: "success",
-    })
+    }),
   );
 };

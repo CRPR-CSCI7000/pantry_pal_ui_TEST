@@ -1,6 +1,6 @@
 /** @module BarcodeScanner.jsx */
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Quagga from "quagga";
 import { useDispatch } from "react-redux";
 import { API_URL } from "../../data/constants";

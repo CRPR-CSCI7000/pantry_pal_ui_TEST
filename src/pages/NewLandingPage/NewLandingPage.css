@@ -40,16 +40,25 @@
 }
 
 .login-button2:hover {
-  background-color: rgba(58, 38, 24, 0.1); /* Subtle hover effect with coffee-dark */
+  background-color: rgba(
+    58,
+    38,
+    24,
+    0.1
+  ); /* Subtle hover effect with coffee-dark */
 }
 
 .signup-button {
-  background-color: var(--coffee-medium); /* Changed from #3498db to coffee-medium */
+  background-color: var(
+    --coffee-medium
+  ); /* Changed from #3498db to coffee-medium */
   color: white;
 }
 
 .signup-button:hover {
-  background-color: var(--coffee-dark); /* Changed from #2980b9 to coffee-dark */
+  background-color: var(
+    --coffee-dark
+  ); /* Changed from #2980b9 to coffee-dark */
 }
 
 .door-graphic {

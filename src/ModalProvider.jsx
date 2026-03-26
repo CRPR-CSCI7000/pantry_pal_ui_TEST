@@ -1,9 +1,8 @@
 /** @module ModalProvider.jsx */
 
-import React from "react";
 import { useDispatch } from "react-redux";
 
-import Modal from "./common/Modal/Modal";
+import { Modal } from "@CRPR-CSCI7000/ui-library";
 import { toggleModal } from "./redux/actions/modalActions";
 
 import ScanItemModal from "./modals/ScanItemModal/ScanItemModal";

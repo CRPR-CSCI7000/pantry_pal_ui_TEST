@@ -1,4 +1,5 @@
-import React from "react";
+import "@CRPR-CSCI7000/ui-library/dist/index.css";
+
 import ReactDOM from "react-dom/client";
 import "./index.css";
 import App from "./App";

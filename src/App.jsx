@@ -9,7 +9,7 @@ import {
 } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Navbar, SnackbarProvider } from "./common";
+import { Navbar, SnackbarProvider } from "@CRPR-CSCI7000/ui-library";
 
 import { SignIn, SignUp } from "./pages/Auth";
 import CalendarPage from "./pages/CalendarPage/CalendarPage";
@@ -105,10 +105,12 @@ function App() {
     const location = useLocation();
     const isLandingPage = location.pathname === "/";
     console.log(isLandingPage);
-  
+
     return (
       <div>
-        {!isLandingPage && <Navbar isLoggedIn={isLoggedIn} onLogout={handleLogout} />}
+        {!isLandingPage && (
+          <Navbar isLoggedIn={isLoggedIn} onLogout={handleLogout} />
+        )}
         {children}
       </div>
     );
@@ -118,57 +120,57 @@ function App() {
     <Router>
       <ModalProvider />
       <MainLayout>
-      <SnackbarProvider />
-      <div className="app-container">
-        <Routes>
-          {/* Public routes */}
-          <Route
-            path="/signin"
-            element={<SignIn setIsLoggedIn={setIsLoggedIn} />}
-          />
-          <Route
-            path="/signup"
-            element={<SignUp setIsLoggedIn={setIsLoggedIn} />}
-          />
-          <Route
-            path="/"
-            element={<ScrollLinked setIsLoggedIn={setIsLoggedIn} />}
-          />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
+        <SnackbarProvider />
+        <div className="app-container">
+          <Routes>
+            {/* Public routes */}
+            <Route
+              path="/signin"
+              element={<SignIn setIsLoggedIn={setIsLoggedIn} />}
+            />
+            <Route
+              path="/signup"
+              element={<SignUp setIsLoggedIn={setIsLoggedIn} />}
+            />
+            <Route
+              path="/"
+              element={<ScrollLinked setIsLoggedIn={setIsLoggedIn} />}
+            />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
 
-          {/* Protected routes */}
-          <Route
-            path="/pantry"
-            element={
-              <ProtectedRoute isLoggedIn={isLoggedIn}>
-                <LandingPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/recipes"
-            element={
-              <ProtectedRoute isLoggedIn={isLoggedIn}>
-                <RecipePage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/calendar"
-            element={
-              <ProtectedRoute isLoggedIn={isLoggedIn}>
-                <CalendarPage />
-              </ProtectedRoute>
-            }
-          />
+            {/* Protected routes */}
+            <Route
+              path="/pantry"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <LandingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/recipes"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <RecipePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/calendar"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <CalendarPage />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Development routes */}
-          <Route path="/ex" element={<ExamplePage />} />
-          <Route
-            path="/dev-login"
-            element={<DevAutoLogin setIsLoggedIn={setIsLoggedIn} />}
-          />
-        </Routes>
+            {/* Development routes */}
+            <Route path="/ex" element={<ExamplePage />} />
+            <Route
+              path="/dev-login"
+              element={<DevAutoLogin setIsLoggedIn={setIsLoggedIn} />}
+            />
+          </Routes>
         </div>
       </MainLayout>
     </Router>

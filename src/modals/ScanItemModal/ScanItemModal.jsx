@@ -1,9 +1,10 @@
 /** @module ScanItemModal */
 
-import React from "react";
 import { useDispatch } from "react-redux";
+
+import { Modal } from "@CRPR-CSCI7000/ui-library";
+
 import { toggleModal } from "../../redux/actions/modalActions";
-import Modal from "../../common/Modal/Modal";
 import BarcodeScanner from "./BarcodeScanner";
 
 const ScanItemModal = () => {
